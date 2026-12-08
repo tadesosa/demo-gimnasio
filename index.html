@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tonel · Club de fuerza en Godoy Cruz (demo)</title>
+<meta name="description" content="Sitio de demostración de un gimnasio ficticio en Mendoza: grilla de clases, planes y reserva de clase de prueba por WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#26332E">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#clases">Saltar a las clases</a>
+
+<header class="top">
+  <a class="brand" href="#" aria-label="Tonel, inicio">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="20" rx="15" ry="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 13h28M6 27h28" stroke="currentColor" stroke-width="3"/></svg>
+    <span>Tonel</span>
+  </a>
+  <nav aria-label="Principal">
+    <a href="#clases">Clases</a>
+    <a href="#planes">Planes</a>
+    <a href="#donde">Dónde estamos</a>
+  </nav>
+  <a class="btn btn-small" href="#prueba">Clase de prueba gratis</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Entrenás en un galpón de bodega de 1928.</h1>
+      <p class="lead">Fuerza, funcional y bici en Godoy Cruz. Grupos de 12 como máximo, coaches que te corrigen la técnica y nada de contratos anuales.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#prueba">Reservar clase de prueba</a>
+        <a class="btn btn-ghost" href="#clases">Ver horarios</a>
+      </div>
+      <dl class="facts">
+        <div><dt>Abierto</dt><dd>Lun a vie 7 a 22 h, sáb 9 a 13 h</dd></div>
+        <div><dt>Por clase</dt><dd>12 personas como máximo</dd></div>
+      </dl>
+    </div>
+
+    <aside class="board" aria-live="polite" aria-labelledby="board-title">
+      <div class="board-head">
+        <h2 id="board-title">Hoy en Tonel</h2>
+        <span class="clock" id="clock">--:--</span>
+      </div>
+      <div class="board-now" id="board-now">
+        <p class="board-state">Cargando la pizarra…</p>
+      </div>
+      <ol class="board-next" id="board-next"></ol>
+      <p class="board-foot">Se actualiza con la hora de Mendoza.</p>
+    </aside>
+  </section>
+
+  <section class="acts" aria-labelledby="acts-title">
+    <h2 id="acts-title" class="section-title">Qué se hace acá</h2>
+    <div class="acts-grid">
+      <article class="act">
+        <h3>Fuerza</h3>
+        <p>Sentadilla, peso muerto, press y dominadas con un plan que sube de a poco. Tenés tus cargas anotadas en la app y el coach las revisa cada semana.</p>
+      </article>
+      <article class="act">
+        <h3>Funcional</h3>
+        <p>Circuitos de 45 minutos con kettlebells, cajones y trineo. Se adapta a cualquier nivel, así que podés empezar de cero.</p>
+      </article>
+      <article class="act">
+        <h3>Bici indoor</h3>
+        <p>Música fuerte, luces bajas y 40 minutos de pedaleo. Hay 14 bicis y se reservan.</p>
+      </article>
+      <article class="act">
+        <h3>Movilidad</h3>
+        <p>Una clase tranquila para la espalda, la cadera y los hombros. Viene bien después de un día sentado o antes de levantar pesado.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="clases" class="schedule" aria-labelledby="sched-title">
+    <div class="schedule-head">
+      <h2 id="sched-title" class="section-title">Horarios de la semana</h2>
+      <div class="filters" role="group" aria-label="Filtrar por actividad" id="filters"></div>
+    </div>
+    <div class="days" role="tablist" aria-label="Día de la semana" id="days"></div>
+    <div class="slots" id="slots" role="tabpanel"></div>
+  </section>
+
+  <section id="planes" class="plans" aria-labelledby="plans-title">
+    <h2 id="plans-title" class="section-title">Planes</h2>
+    <div class="picker">
+      <label for="freq">¿Cuántas veces por semana pensás venir?</label>
+      <div class="picker-row">
+        <input type="range" id="freq" min="1" max="6" value="3" step="1" aria-describedby="freq-out">
+        <output id="freq-out" for="freq">3 veces</output>
+      </div>
+      <p class="picker-hint" id="picker-hint"></p>
+    </div>
+    <div class="plans-grid" id="plans-grid">
+      <article class="plan" data-min="1" data-max="2">
+        <h3>Dos por semana</h3>
+        <p class="price"><span>$38.000</span> por mes</p>
+        <ul>
+          <li>8 clases al mes, la actividad que quieras</li>
+          <li>Reservás desde el celular</li>
+        </ul>
+      </article>
+      <article class="plan" data-min="3" data-max="3">
+        <h3>Tres por semana</h3>
+        <p class="price"><span>$46.000</span> por mes</p>
+        <ul>
+          <li>12 clases al mes, la actividad que quieras</li>
+          <li>Plan de fuerza con seguimiento</li>
+          <li>Evaluación inicial incluida</li>
+        </ul>
+      </article>
+      <article class="plan" data-min="4" data-max="6">
+        <h3>Libre</h3>
+        <p class="price"><span>$55.000</span> por mes</p>
+        <ul>
+          <li>Todas las clases y la sala de musculación</li>
+          <li>Plan de fuerza con seguimiento</li>
+          <li>Evaluación cada 2 meses</li>
+        </ul>
+      </article>
+    </div>
+    <p class="plans-note">Sin matrícula ni contrato. Pagás con transferencia, débito o efectivo y si un mes no podés venir, lo pausás.</p>
+  </section>
+
+  <section id="prueba" class="trial" aria-labelledby="trial-title">
+    <div class="trial-copy">
+      <h2 id="trial-title" class="section-title">Tu primera clase es gratis</h2>
+      <p>Elegí qué querés probar y cuándo. Te confirmamos el lugar por WhatsApp en el día.</p>
+    </div>
+    <form class="trial-form" id="trial-form" novalidate>
+      <label>
+        <span>Tu nombre</span>
+        <input type="text" name="nombre" id="nombre" autocomplete="given-name" required>
+      </label>
+      <label>
+        <span>Qué querés probar</span>
+        <select name="actividad" id="actividad"></select>
+      </label>
+      <label>
+        <span>Qué día</span>
+        <select name="dia" id="dia"></select>
+      </label>
+      <label>
+        <span>Horario</span>
+        <select name="hora" id="hora"></select>
+      </label>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <button class="btn" type="submit">Pedir mi clase por WhatsApp</button>
+    </form>
+    <div class="wa" id="wa" hidden>
+      <div class="wa-bar"><span class="wa-avatar">T</span><div><strong>Tonel</strong><small>en línea</small></div></div>
+      <div class="wa-body">
+        <p class="wa-msg" id="wa-msg"></p>
+        <p class="wa-reply">¡Hola! Te esperamos. Traé agua y una toalla, nosotros ponemos el resto 💪</p>
+      </div>
+      <p class="wa-note">Así le llega el mensaje al gimnasio. En un sitio real, el botón abre el WhatsApp del local con este texto ya escrito.</p>
+    </div>
+  </section>
+
+  <section id="donde" class="where" aria-labelledby="where-title">
+    <div>
+      <h2 id="where-title" class="section-title">Dónde estamos</h2>
+      <p>En Godoy Cruz, a dos cuadras de la plaza, en el galpón donde antes se guardaban los toneles de la bodega. Hay estacionamiento para bicis y vestuarios con duchas.</p>
+      <dl class="hours">
+        <div><dt>Lunes a viernes</dt><dd>7 a 22 h</dd></div>
+        <div><dt>Sábados</dt><dd>9 a 13 h</dd></div>
+        <div><dt>Domingos y feriados</dt><dd>Cerrado</dd></div>
+      </dl>
+    </div>
+    <svg class="map" viewBox="0 0 400 300" role="img" aria-label="Mapa ilustrado: Tonel queda a dos cuadras de la plaza de Godoy Cruz">
+      <rect width="400" height="300" fill="currentColor" opacity=".06"/>
+      <g stroke="currentColor" stroke-width="10" opacity=".18">
+        <path d="M0 80H400M0 190H400M90 0V300M230 0V300M330 0V300"/>
+      </g>
+      <path d="M0 262 C120 250 260 275 400 255" stroke="#5F8FA8" stroke-width="3" fill="none" opacity=".7"/>
+      <rect x="104" y="94" width="112" height="82" rx="6" fill="#7E9A72" opacity=".55"/>
+      <text x="160" y="140" text-anchor="middle" font-size="14" fill="currentColor">Plaza</text>
+      <g transform="translate(282 135)">
+        <circle r="26" fill="#E8B931"/>
+        <ellipse rx="9" ry="11" fill="none" stroke="#23262B" stroke-width="2.5"/>
+        <path d="M-9 -4h18M-9 4h18" stroke="#23262B" stroke-width="2.5"/>
+      </g>
+      <text x="282" y="185" text-anchor="middle" font-size="14" font-weight="700" fill="currentColor">Tonel</text>
+    </svg>
+  </section>
+</main>
+
+<footer class="foot">
+  <p><strong>Sitio de demostración.</strong> Tonel es un gimnasio ficticio: los nombres, precios y horarios son de ejemplo.</p>
+  <p>Diseño y desarrollo: <a href="https://tadeo-sosa-portfolio.vercel.app">Tadeo Sosa</a>. ¿Querés uno así para tu gimnasio? <a href="https://tadeo-sosa-portfolio.vercel.app/#contacto">Escribime</a>.</p>
+</footer>
+
+<a class="demo-badge" href="https://tadeo-sosa-portfolio.vercel.app" aria-label="Sitio de demostración hecho por Tadeo Sosa">Demo · hecho por Tadeo Sosa</a>
+
+<script src="main.js"></script>
+</body>
+</html>
